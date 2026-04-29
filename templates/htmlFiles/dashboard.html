@@ -1,0 +1,51 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Directory{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>CIO Directory</h1>
+                <p class="subtitle">Browse and join CIO organizations.</p>
+            </div>
+            <form class="search-bar" method="get">
+                <input class="input" type="text" name="q" placeholder="Search CIOs..." value="{{ query }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+                {% if query %}<a class="btn btn-ghost" href="{% url 'dashboard' %}">Clear</a>{% endif %}
+            </form>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    {% if query %}<p class="text-muted">Showing results for "{{ query }}"</p>{% endif %}
+
+    <ul class="card-list">
+        {% for cio in cios %}
+        <li>
+            <a class="card" href="{% url 'cioProfile' cio.id %}">
+                <div class="thumb">
+                    {% if cio.image %}
+                        <img src="{{ cio.image.url }}" alt="{{ cio.cio_name }}">
+                    {% else %}
+                        <div class="thumb-empty">No image</div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h2>{{ cio.cio_name }}</h2>
+                    <p>{{ cio.description }}</p>
+                    <span class="btn btn-primary btn-sm">View profile</span>
+                </div>
+            </a>
+        </li>
+        {% empty %}
+        <li class="empty-state">
+            <p>No CIOs matched your search.</p>
+            <a class="btn btn-secondary" href="{% url 'dashboard' %}">Clear filters</a>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

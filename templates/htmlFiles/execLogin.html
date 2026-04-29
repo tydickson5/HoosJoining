@@ -1,0 +1,34 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Executive sign in{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <a class="auth-back" href="/login/">&larr; Back</a>
+        <h1>CIO Executive Access</h1>
+        <p class="subtitle">Sign in with your executive credentials.</p>
+
+        {% if error_message %}<div class="form-error">{{ error_message }}</div>{% endif %}
+
+        <form method="POST" class="form-stack">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="exec-email">Email</label>
+                <input id="exec-email" class="input" type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="exec-password">Password</label>
+                <input id="exec-password" class="input" type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+
+        <div class="auth-footer">
+            New executive? <a href="/exec/apply/">Apply for access</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

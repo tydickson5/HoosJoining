@@ -1,0 +1,50 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Admin panel{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Admin panel</h1>
+                <p class="subtitle">All CIOs and their members.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <ul class="card-list">
+        {% for cio in cios %}
+        <li class="card" style="display: block;">
+            <h2 style="margin-bottom: 12px;">{{ cio.cio_name }}</h2>
+            <div class="row-list">
+                {% for m in memberships %}
+                    {% if m.cio_id == cio.id %}
+                    <div class="row-item">
+                        <span class="name">{{ m.user.user.username }}</span>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="badge">{{ m.level }}</span>
+                            <form method="POST" style="margin: 0;">
+                                {% csrf_token %}
+                                <input type="hidden" name="form_type" value="swap_role">
+                                <input type="hidden" name="membership_id" value="{{ m.id }}">
+                                <button type="submit" class="btn btn-secondary btn-sm">Swap role</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </li>
+        {% empty %}
+        <li class="empty-state">
+            <p>No CIOs to display.</p>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

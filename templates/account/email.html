@@ -1,0 +1,60 @@
+{% extends 'htmlFiles/base.html' %}
+{% load i18n %}
+
+{% block title %}Change Email{% endblock %}
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <a class="auth-back" href="javascript:history.back()">&larr; Back</a>
+
+        <h1>{% trans "Email Addresses" %}</h1>
+        <p class="subtitle">Manage the email addresses connected to your account.</p>
+
+        {% if user.emailaddress_set.all %}
+            <form action="{% url 'account_email' %}" method="post" class="form-stack">
+                {% csrf_token %}
+
+                {% for emailaddress in user.emailaddress_set.all %}
+                    <label class="checkbox-label">
+                        <input
+                            type="radio"
+                            name="email"
+                            value="{{ emailaddress.email }}"
+                            {% if emailaddress.primary %}checked{% endif %}
+                        >
+                        {{ emailaddress.email }}
+                    </label>
+                {% endfor %}
+
+                <button type="submit" name="action_primary" class="btn btn-primary btn-block">
+                    {% trans "Make Primary" %}
+                </button>
+
+                <button type="submit" name="action_send" class="btn btn-secondary btn-block">
+                    {% trans "Re-send Verification" %}
+                </button>
+
+                <button type="submit" name="action_remove" class="btn btn-secondary btn-block">
+                    {% trans "Remove" %}
+                </button>
+            </form>
+        {% endif %}
+
+        <hr>
+
+        <h1>{% trans "Add Email Address" %}</h1>
+        <p class="subtitle">Add another email to your account.</p>
+
+        <form method="post" action="{% url 'account_email' %}" class="form-stack">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button name="action_add" type="submit" class="btn btn-primary btn-block">
+                {% trans "Add Email" %}
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

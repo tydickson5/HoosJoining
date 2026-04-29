@@ -1,0 +1,73 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>{{ profile.user.username }}</h1>
+                <p class="subtitle">Account created {{ profile.created_at|date:"F j, Y" }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <div class="profile-hero-card" style="margin-bottom: 24px;">
+        <div class="thumb">
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" alt="Profile image">
+            {% else %}
+                <div class="thumb-empty">No image</div>
+            {% endif %}
+        </div>
+        <div class="profile-body">
+            <h1>Profile image</h1>
+            <p class="meta">Upload a new image to update your profile.</p>
+            <form method="POST" enctype="multipart/form-data" class="form-stack">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="account-image">New profile image</label>
+                    <input id="account-image" type="file" name="image" class="input">
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary btn-sm">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="profile-hero-card" style="margin-bottom: 24px;">
+    <div class="profile-body">
+        <h1>Other Account Settings</h1>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+            <a href="/accounts/email/" class="btn btn-primary btn-sm">Change Email</a>
+            <a href="/accounts/password/change/" class="btn btn-primary btn-sm">Change Password</a>
+            <a href="/accounts/social/connections/" class="btn btn-primary btn-sm">Account Connections</a>
+            <a href="{% url 'delete_account' %}" class="btn btn-secondary btn-sm">Delete Account</a>
+        </div>
+    </div>
+</div>
+
+    {% if admin_cios %}
+        <h2 class="section-title">CIOs you manage</h2>
+        <ul class="card-list">
+            {% for cio in admin_cios %}
+            <li>
+                <a class="card" href="{% url 'exec_account' cio.id %}">
+                    <div class="card-body">
+                        <h2>{{ cio.cio_name }}</h2>
+                        <p>Open the executive page to manage this CIO.</p>
+                        <span class="btn btn-primary btn-sm">Account settings</span>
+                    </div>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</main>
+{% endblock %}

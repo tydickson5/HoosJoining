@@ -1,0 +1,30 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <h1>Login</h1>
+        <p class="subtitle">Sign in to your account.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="form-stack" style="margin-top: 16px;">
+            <a class="btn btn-secondary btn-block" href="/accounts/google/login/?process=login">Login with Google</a>
+        </div>
+
+        <div class="auth-footer">
+            <a href="{% url 'account_signup' %}">Sign up</a>
+            <span> · </span>
+            <a href="/login/">Back to main login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

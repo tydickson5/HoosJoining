@@ -1,0 +1,35 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}My CIOs{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>My CIOs</h1>
+                <p class="subtitle">CIO organizations you've joined.</p>
+            </div>
+            <a class="btn btn-secondary" href="/home/">Browse all CIOs</a>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <ul class="card-list">
+        {% for membership in memberships %}
+        <li class="card">
+            <div class="card-body">
+                <h2>{{ membership.cio.cio_name }}</h2>
+                <p><span class="badge">{{ membership.level }}</span></p>
+            </div>
+        </li>
+        {% empty %}
+        <li class="empty-state">
+            <p>You haven't joined any CIOs yet.</p>
+            <a class="btn btn-primary" href="/home/">Browse the directory</a>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

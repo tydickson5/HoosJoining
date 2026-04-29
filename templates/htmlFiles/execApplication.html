@@ -1,0 +1,43 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Executive application{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        {% if submitted %}
+            <h1>Application submitted</h1>
+            <p class="subtitle">Your application has been received. You can now sign in.</p>
+            <a href="/exec/login/" class="btn btn-primary btn-block">Go to sign in</a>
+        {% else %}
+            <h1>Apply as a CIO Executive</h1>
+            <p class="subtitle">Fill out the form below to request access.</p>
+
+            {% if error_message %}<div class="form-error">{{ error_message }}</div>{% endif %}
+
+            <form method="POST" class="form-stack">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="apply-email">Email</label>
+                    <input id="apply-email" class="input" type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="apply-password">Password</label>
+                    <input id="apply-password" class="input" type="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="apply-cio-name">CIO Name</label>
+                    <input id="apply-cio-name" class="input" type="text" name="cio_name" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit application</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have access? <a href="/exec/login/">Sign in</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

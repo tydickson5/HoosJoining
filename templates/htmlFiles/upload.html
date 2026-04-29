@@ -1,0 +1,49 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Uploads{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Uploads</h1>
+                <p class="subtitle">Manage your files and images.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    {% if uploads %}
+        <div class="upload-grid">
+            {% for upload in uploads %}
+                {% if upload.image %}
+                    <div class="preview"><img src="{{ upload.image.url }}" alt="upload"></div>
+                {% endif %}
+                {% if upload.file %}
+                    <a class="preview preview-file" href="{{ upload.file.url }}">Download file</a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="card" style="display: block;">
+        <h2 class="section-title">Upload a file or image</h2>
+        <form method="post" enctype="multipart/form-data" class="form-stack">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="upload-file">File</label>
+                <input id="upload-file" class="input" type="file" name="file">
+            </div>
+            <div class="form-group">
+                <label for="upload-image">Image</label>
+                <input id="upload-image" class="input" type="file" name="image">
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

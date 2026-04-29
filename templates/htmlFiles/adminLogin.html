@@ -1,0 +1,25 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Admin sign in{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <a class="auth-back" href="/login/">&larr; Back</a>
+        <h1>Admin access</h1>
+        <p class="subtitle">Enter your access code to continue.</p>
+
+        <form method="POST" class="form-stack">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="code_form">
+            <div class="form-group">
+                <label for="admin-code">Code</label>
+                <input id="admin-code" class="input" type="text" name="code" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

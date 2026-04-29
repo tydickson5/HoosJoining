@@ -1,0 +1,117 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}{{ profile.cio_name }} · Executive{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>{{ profile.cio_name }}</h1>
+                <p class="subtitle">Executive settings · Created {{ profile.created_at|date:"F j, Y" }}</p>
+            </div>
+            <a href="/member_cios/{{ profile.id }}/" class="btn btn-secondary">View members</a>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <div class="profile-hero-card" style="margin-bottom: 24px;">
+        <div class="thumb">
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" alt="{{ profile.cio_name }}">
+            {% else %}
+                <div class="thumb-empty">No image</div>
+            {% endif %}
+        </div>
+        <div class="profile-body">
+            <h1>CIO image</h1>
+            <p class="meta">This image appears on the CIO directory and profile page.</p>
+            <form method="POST" enctype="multipart/form-data" class="form-stack">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="exec-image">New image</label>
+                    <input id="exec-image" type="file" name="image" class="input">
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary btn-sm">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="display: block;">
+        <h2 class="section-title">CIO details</h2>
+        <form method="POST" class="form-stack" style="margin-bottom: 16px;">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="name_form">
+            <div class="form-group">
+                <label for="cio-name">CIO name</label>
+                <input id="cio-name" class="input" type="text" name="cio_name" value="{{ profile.cio_name }}">
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary btn-sm">Update name</button>
+            </div>
+        </form>
+
+        <form method="POST" class="form-stack">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="description_form">
+            <div class="form-group">
+                <label for="cio-description">Description</label>
+                <input id="cio-description" class="input" type="text" name="cio_description" value="{{ profile.description }}">
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary btn-sm">Update description</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card" style="display: block; margin-top: 20px;">
+        <h2 class="section-title">Post an announcement</h2>
+        <form method="POST" class="form-stack">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="title">
+            <div class="form-group">
+                <label for="ann-title">Title</label>
+                <input id="ann-title" class="input" type="text" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="ann-body">Body</label>
+                <textarea id="ann-body" class="input" name="body" rows="4" required style="height: auto; padding: 10px 14px; resize: vertical;"></textarea>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary btn-sm">Send announcement</button>
+            </div>
+        </form>
+    </div>
+
+    {% if announcements %}
+        <h2 class="section-title" style="margin-top: 28px;">Announcements</h2>
+        <ul class="card-list">
+            {% for a in announcements %}
+            <li class="card" style="display: block;">
+                <div class="card-body">
+                    <h2>{{ a.title }}</h2>
+                    <p class="meta">{{ a.created_at|date:"F j, Y" }}</p>
+                    <p>{{ a.body }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if members %}
+        <h2 class="section-title" style="margin-top: 28px;">Members</h2>
+        <div class="card" style="display: block;">
+            <div class="row-list">
+                {% for member in members %}
+                    <div class="row-item">
+                        <span class="name">{{ member.user.user }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

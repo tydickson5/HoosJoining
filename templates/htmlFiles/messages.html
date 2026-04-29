@@ -1,0 +1,38 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Messages</h1>
+                <p class="subtitle">Your conversations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <ul class="card-list">
+        {% for item in group_data %}
+        <li>
+            <a class="card" href="{% url 'messageGroup' item.group.id %}">
+                <div class="card-body">
+                    <h2>
+                        {% for label in item.otherUserLabels %}{{ label }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        {% if item.has_unread %}<span class="dot-unread" aria-label="unread"></span>{% endif %}
+                    </h2>
+                    <p>Open conversation</p>
+                </div>
+            </a>
+        </li>
+        {% empty %}
+        <li class="empty-state">
+            <p>You don't have any conversations yet.</p>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

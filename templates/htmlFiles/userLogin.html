@@ -1,0 +1,18 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <h1>Sign in</h1>
+        <p class="subtitle">Choose how you'd like to log in.</p>
+        <div class="form-stack">
+            <a class="btn btn-primary btn-block" href="/accounts/login/">Login as Member</a>
+            <a class="btn btn-secondary btn-block" href="/exec/login/">Login as CIO Executive</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

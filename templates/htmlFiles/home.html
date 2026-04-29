@@ -1,0 +1,57 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Welcome, {{ profile.user }}</h1>
+                <p class="subtitle">Where would you like to go?</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <ul class="card-list">
+        <li>
+            <a class="card" href="/home/">
+                <div class="card-body">
+                    <h2>CIO Directory</h2>
+                    <p>Browse and join CIO organizations.</p>
+                    <span class="btn btn-primary btn-sm">Open</span>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="/my-cios/">
+                <div class="card-body">
+                    <h2>My CIOs</h2>
+                    <p>See the CIOs you've already joined.</p>
+                    <span class="btn btn-primary btn-sm">Open</span>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="/messages/">
+                <div class="card-body">
+                    <h2>Messages</h2>
+                    <p>Read and reply to your conversations.</p>
+                    <span class="btn btn-primary btn-sm">Open</span>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a class="card" href="/account/">
+                <div class="card-body">
+                    <h2>Account</h2>
+                    <p>Update your profile and settings.</p>
+                    <span class="btn btn-primary btn-sm">Open</span>
+                </div>
+            </a>
+        </li>
+    </ul>
+</main>
+{% endblock %}

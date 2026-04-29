@@ -1,0 +1,43 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Conversation{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>
+                    {% for label in otherUserLabels %}{{ label }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </h1>
+                <p class="subtitle">Direct conversation</p>
+            </div>
+            <a class="btn btn-secondary" href="/messages/">All messages</a>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    <div class="message-list">
+        {% if messageData %}
+            {% for item in messageData %}
+                <div class="message {% if item.message.user == profile %}message-mine{% else %}message-other{% endif %}">
+                    <div class="sender">{{ item.sender_label }}</div>
+                    <div>{{ item.message.text }}</div>
+                    <div class="time">{{ item.message.created_at|date:"M j, g:i a" }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No messages yet. Say hello!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <form class="composer" method="post">
+        {% csrf_token %}
+        <input class="input" type="text" name="requestMessage" placeholder="Type your message" required>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</main>
+{% endblock %}

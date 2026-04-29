@@ -1,0 +1,35 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Members of {{ cio.cio_name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Members of {{ cio.cio_name }}</h1>
+                <p class="subtitle">Everyone who has joined this CIO.</p>
+            </div>
+            <a class="btn btn-secondary" href="/exec/account/{{ cio.id }}/">Back to CIO</a>
+        </div>
+    </div>
+</section>
+
+<main class="container section">
+    {% if memberships %}
+        <div class="card" style="display: block;">
+            <div class="row-list">
+                {% for membership in memberships %}
+                    <div class="row-item">
+                        <span class="name">{{ membership.user.user.username }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No members found.</p>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

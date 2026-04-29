@@ -1,0 +1,28 @@
+{% extends 'htmlFiles/base.html' %}
+
+{% block title %}Delete Account{% endblock %}
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <a class="auth-back" href="/account/">&larr; Back</a>
+
+        <h1>Delete Account</h1>
+        <p class="subtitle">
+            This action is permanent. Your account and all of its data will be deleted.
+        </p>
+
+        <form method="POST" class="form-stack">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-block">
+                Delete my account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="/account/">Cancel</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
